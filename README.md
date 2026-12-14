@@ -1,5 +1,11 @@
 # TheFrostyCodingStandard
 
+[![PHP_CodeSniffer](https://img.shields.io/packagist/dependency-v/thefrosty/coding-standard/squizlabs/php_codesniffer.svg?label=PHP_CodeSniffer)](https://packagist.org/packages/thefrosty/coding-standard)
+[![Total Downloads](https://img.shields.io/packagist/dt/thefrosty/coding-standard.svg)](https://packagist.org/packages/thefrosty/coding-standard)
+[![License](https://img.shields.io/packagist/l/thefrosty/coding-standard.svg)](https://packagist.org/packages/thefrosty/coding-standard)
+[![Build Status](https://github.com/thefrosty/coding-standard/actions/workflows/main.yml/badge.svg)](https://github.com/thefrosty/coding-standard/actions/workflows/main.yml)
+[![Donate with $DOGE](https://img.shields.io/static/v1?style=&logo=dogecoin&label=Donation&message=DFMbUjdxuQNJnbA622e7TNSJ3yxAdAWZEW&color=ba9f33)](#)
+
 The shared [PHPCS](https://github.com/PHPCSStandards/PHP_CodeSniffer) coding standard for
 [thefrosty/wp-utilities](https://github.com/thefrosty/wp-utilities) and the WordPress plugins, packages and sites
 built on it.
