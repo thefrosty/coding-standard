@@ -3,8 +3,9 @@
 
     <description>
         Shared coding standard for thefrosty/wp-utilities and the plugins, packages and sites built on it: WordPress
-        docs and i18n, PSR-12, selected Slevomat rules and PHPCompatibility. Projects reference it with
-        `&lt;rule ref="TheFrostyCodingStandard"/&gt;` and set their own files, text domain, testVersion and minimum WordPress version.
+        docs and i18n, PSR-12, selected Slevomat rules and PHPCompatibility. Projects reference it by name
+        (TheFrostyCodingStandard) in their own ruleset and set their own files, text domain, testVersion and minimum
+        WordPress version.
     </description>
 
     <!-- Third-party code -->
