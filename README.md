@@ -2,7 +2,7 @@
 
 The shared [PHPCS](https://github.com/PHPCSStandards/PHP_CodeSniffer) coding standard for
 [thefrosty/wp-utilities](https://github.com/thefrosty/wp-utilities) and the WordPress plugins, packages and sites
-built on it. It used to ship in [thefrosty/wp-utilities-dev](https://github.com/thefrosty/wp-utilities-dev).
+built on it.
 
 ## Installation
 
