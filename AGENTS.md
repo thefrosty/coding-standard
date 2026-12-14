@@ -20,7 +20,7 @@ the README.
   `text_domain` in their own ruleset.
 - `composer.json` - Requires the sniff packages the standard uses and dealerdirect's installer, which registers the
   standard with PHPCS (`installed_paths`) on `composer install`.
-- `tests/phpcs/Pass.php` must pass the standard and `tests/phpcs/Fail.php` must fail it with a `ClassStructure` error.
+- `tests/phpcs/Pass.php` must pass the standard and `tests/phpcs/Fail.php` must fail it with `ClassStructure`, `StrictCall` and `UnusedVariable` errors.
   `tests/` is export-ignored.
 
 ## Conventions
@@ -36,7 +36,7 @@ CI (`.github/workflows/main.yml`) runs on every pull request:
 
 - `composer validate --strict --no-check-lock`
 - `composer install`, then `TheFrostyCodingStandard` is listed by `phpcs -i`, `tests/phpcs/Pass.php` passes and
-  `tests/phpcs/Fail.php` fails with a `ClassStructure` error
+  `tests/phpcs/Fail.php` fails with `ClassStructure`, `StrictCall` and `UnusedVariable` errors
 
 `.github/workflows/typos.yml` spell-checks with `thefrosty/wp-utilities-dev/actions/typos`.
 
