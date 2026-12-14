@@ -40,6 +40,11 @@ The standard covers:
   properties, properties, constructor, static constructors, destructor, static methods and methods, `__invoke()`, then
   magic methods. Within constants, properties and methods the order is public, protected, then private, with static
   members first in each; `phpcbf` can reorder them
+- Slevomat guardrails that keep code tidy: strict `in_array()`-style calls (`StrictCall`), no unused or useless
+  variables, no useless parentheses, ternaries, `@inheritDoc`, late static binding or default values, `Throwable`
+  over `Exception` in type hints, non-capturing `catch`, one constant or property per statement, short `list()`
+  (`[...]`), canonical casts, type-hint formatting (union, DNF, `null` last, short names), and spacing around class
+  members, constants, properties, `use`, namespaces, attributes and operators (attributes may stay on their target's line)
 - PHPCompatibility
 - excludes `vendor/`, `node_modules/`, `bower-components/`, `wordpress/` and `.js`/`.css` files
 

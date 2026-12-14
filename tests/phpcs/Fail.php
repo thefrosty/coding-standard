@@ -25,6 +25,14 @@ class Fail
         return self::GREETING . $this->greeting . $this->name();
     }
 
+    // StrictCall: in_array() without the strict argument. UnusedVariable: $unused is never read.
+    public function isGreeting(string $value): bool
+    {
+        $unused = $value;
+
+        return in_array($value, [$this->greeting]);
+    }
+
     // ClassStructure: constants belong above properties and methods.
     public const string GREETING = 'Hello';
 }

@@ -38,5 +38,9 @@ jobs:
             exit 1
           fi
           vendor/bin/phpcs --standard=TheFrostyCodingStandard --runtime-set testVersion 8.4- --report=json tests/phpcs/Fail.php > fail.json || true
-          grep -q 'SlevomatCodingStandard.Classes.ClassStructure.IncorrectGroupOrder' fail.json \
-            || { echo "::error::ClassStructure did not report Fail.php"; exit 1; }
+          for code in \
+            SlevomatCodingStandard.Classes.ClassStructure.IncorrectGroupOrder \
+            SlevomatCodingStandard.Functions.StrictCall.StrictParameterMissing \
+            SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable; do
+            grep -q "$code" fail.json || { echo "::error file=tests/phpcs/Fail.php::$code was not reported"; exit 1; }
+          done
