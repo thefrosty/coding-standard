@@ -33,6 +33,11 @@ class Pass
         return new self($name);
     }
 
+    public static function greeting(string $name): string
+    {
+        return new self($name)->greet();
+    }
+
     public function greet(): string
     {
         return sprintf(self::GREETING, $this->name()) . $this->suffix;
