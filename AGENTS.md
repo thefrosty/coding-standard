@@ -9,8 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) & Grok Build (x.ai.b
 plugins, packages and sites built on it. It moved here from `thefrosty/wp-utilities-dev`. Projects install it as a
 `require-dev` dependency and reference it with `<rule ref="TheFrostyCodingStandard"/>`.
 
-There's no PHP library code and no PHPUnit suite: the package is the ruleset, the PHPCS fixtures, `composer.json` and
-the README.
+There's no PHP library code and no PHPUnit suite: the package is the ruleset, the standard's own sniffs, the PHPCS
+fixtures, `composer.json` and the README.
 
 ## Code Structure
 
@@ -18,9 +18,14 @@ the README.
   rules incl. `ClassStructure` (public → protected → private, static first) and PHPCompatibility, plus the third-party
   exclude patterns. Projects keep their own files, args, `testVersion`, `minimum_supported_wp_version` and
   `text_domain` in their own ruleset.
+- `TheFrostyCodingStandard/Sniffs/` - The standard's own sniffs. PHPCS loads every sniff here with the standard, no
+  `<rule>` needed. `PHP/ParenthesesAroundNewSniff.php` reports and fixes `(new Foo())->bar()` (PHP 8.4 allows
+  `new Foo()->bar()`) and only runs when the minimum of `testVersion` (else `php_version`, else the running PHP) is 8.4+.
+  Sniffs must work with PHP_CodeSniffer 3 and 4 and on PHP 8.1: leave `process()`'s `$stackPtr` untyped and don't use
+  typed class constants.
 - `composer.json` - Requires the sniff packages the standard uses and dealerdirect's installer, which registers the
   standard with PHPCS (`installed_paths`) on `composer install`.
-- `tests/phpcs/Pass.php` must pass the standard and `tests/phpcs/Fail.php` must fail it with `ClassStructure`, `StrictCall` and `UnusedVariable` errors.
+- `tests/phpcs/Pass.php` must pass the standard and `tests/phpcs/Fail.php` must fail it with `ClassStructure`, `StrictCall`, `UnusedVariable` and `ParenthesesAroundNew` errors.
   `tests/` is export-ignored.
 
 ## Conventions
@@ -36,7 +41,7 @@ CI (`.github/workflows/main.yml`) runs on every pull request:
 
 - `composer validate --strict --no-check-lock`
 - `composer install`, then `TheFrostyCodingStandard` is listed by `phpcs -i`, `tests/phpcs/Pass.php` passes and
-  `tests/phpcs/Fail.php` fails with `ClassStructure`, `StrictCall` and `UnusedVariable` errors
+  `tests/phpcs/Fail.php` fails with `ClassStructure`, `StrictCall`, `UnusedVariable` and `ParenthesesAroundNew` errors
 
 `.github/workflows/typos.yml` spell-checks with `thefrosty/wp-utilities-dev/actions/typos`.
 

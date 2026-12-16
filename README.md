@@ -45,6 +45,10 @@ The standard covers:
   over `Exception` in type hints, non-capturing `catch`, one constant or property per statement, short `list()`
   (`[...]`), canonical casts, type-hint formatting (union, DNF, `null` last, short names), and spacing around class
   members, constants, properties, `use`, namespaces, attributes and operators (attributes may stay on their target's line)
+- `TheFrostyCodingStandard.PHP.ParenthesesAroundNew`, this package's own sniff: no parentheses around a dereferenced
+  `new`, so `(new Foo())->bar()` becomes `new Foo()->bar()` (PhpStorm's "Parentheses around the 'new' call can be
+  omitted"). It only runs when the lowest PHP version your `testVersion` allows is 8.4 or later, since older PHP can't
+  parse the short form; `phpcbf` fixes it
 - PHPCompatibility
 - excludes `vendor/`, `node_modules/`, `bower-components/`, `wordpress/` and `.js`/`.css` files
 

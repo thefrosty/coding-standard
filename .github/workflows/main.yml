@@ -39,6 +39,7 @@ jobs:
           for code in \
             SlevomatCodingStandard.Classes.ClassStructure.IncorrectGroupOrder \
             SlevomatCodingStandard.Functions.StrictCall.StrictParameterMissing \
-            SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable; do
+            SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable \
+            TheFrostyCodingStandard.PHP.ParenthesesAroundNew.Unnecessary; do
             grep -q "$code" fail.json || { echo "::error file=tests/phpcs/Fail.php::$code was not reported"; exit 1; }
           done

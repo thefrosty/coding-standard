@@ -33,6 +33,12 @@ class Fail
         return in_array($value, [$this->greeting]);
     }
 
+    // ParenthesesAroundNew: PHP 8.4 allows new self()->greet() without the wrapping parentheses.
+    public function greetAgain(): string
+    {
+        return (new self())->greet();
+    }
+
     // ClassStructure: constants belong above properties and methods.
     public const string GREETING = 'Hello';
 }
