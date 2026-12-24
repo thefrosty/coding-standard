@@ -26,6 +26,8 @@ fixtures, `composer.json` and the README.
 - `composer.json` - Requires the sniff packages the standard uses and dealerdirect's installer, which registers the
   standard with PHPCS (`installed_paths`) on `composer install`.
 - `tests/phpcs/Pass.php` must pass the standard and `tests/phpcs/Fail.php` must fail it with `ClassStructure`, `StrictCall`, `UnusedVariable` and `ParenthesesAroundNew` errors.
+  `tests/phpcs/css/JsonFail.php` must fail too: it checks that exclude patterns don't skip PHP files with `css` or `js` in
+  their path.
   `tests/` is export-ignored.
 
 ## Conventions
@@ -42,6 +44,7 @@ CI (`.github/workflows/main.yml`) runs on every pull request:
 - `composer validate --strict --no-check-lock`
 - `composer install`, then `TheFrostyCodingStandard` is listed by `phpcs -i`, `tests/phpcs/Pass.php` passes and
   `tests/phpcs/Fail.php` fails with `ClassStructure`, `StrictCall`, `UnusedVariable` and `ParenthesesAroundNew` errors
+- `tests/phpcs/css/JsonFail.php` fails with an `UnusedVariable` error
 
 `.github/workflows/typos.yml` spell-checks with `thefrosty/wp-utilities-dev/actions/typos`.
 
@@ -52,6 +55,7 @@ composer validate --strict --no-check-lock
 composer install
 vendor/bin/phpcs --standard=TheFrostyCodingStandard --runtime-set testVersion 8.4- tests/phpcs/Pass.php
 vendor/bin/phpcs --standard=TheFrostyCodingStandard --runtime-set testVersion 8.4- tests/phpcs/Fail.php # must fail
+vendor/bin/phpcs --standard=TheFrostyCodingStandard --runtime-set testVersion 8.4- tests/phpcs/css/JsonFail.php # must fail
 ```
 
 ## Releasing
