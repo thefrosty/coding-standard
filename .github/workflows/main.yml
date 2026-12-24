@@ -43,3 +43,9 @@ jobs:
             TheFrostyCodingStandard.PHP.ParenthesesAroundNew.Unnecessary; do
             grep -q "$code" fail.json || { echo "::error file=tests/phpcs/Fail.php::$code was not reported"; exit 1; }
           done
+
+      # PHPCS matches exclude patterns anywhere in a path, so "*.js" and "*.css" would skip this file.
+      - name: PHP files with "js" or "css" in their path are checked
+        run: |
+          vendor/bin/phpcs --standard=TheFrostyCodingStandard --runtime-set testVersion 8.4- --report=json tests/phpcs/css/JsonFail.php > path.json || true
+          grep -q 'SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable' path.json || { echo "::error file=TheFrostyCodingStandard/ruleset.xml::tests/phpcs/css/JsonFail.php was not checked"; exit 1; }

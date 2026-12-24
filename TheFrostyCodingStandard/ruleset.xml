@@ -13,9 +13,12 @@
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*/wordpress/*</exclude-pattern>
-    <!-- Ensure certain file types aren't sniffed -->
-    <exclude-pattern>*.js</exclude-pattern>
-    <exclude-pattern>*.css</exclude-pattern>
+    <!--
+    Ensure certain file types aren't sniffed. PHPCS reads these as case-insensitive regular expressions that match
+    anywhere in a path: "*.js" would also exclude ResponseBody/JsonBody.php, and "*.css" everything in assets/css/.
+    -->
+    <exclude-pattern>*\.js$</exclude-pattern>
+    <exclude-pattern>*\.css$</exclude-pattern>
 
     <rule ref="WordPress-Docs">
         <exclude name="Generic.Commenting.DocComment.MissingShort"/>
