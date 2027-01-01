@@ -13,8 +13,10 @@ built on it.
 ## Installation
 
 ```bash
-composer require --dev thefrosty/coding-standard:dev-main
+composer require --dev thefrosty/coding-standard:^1.1
 ```
+
+Or `thefrosty/coding-standard:dev-main`, for every change as soon as it's merged.
 
 ## Usage
 
@@ -96,5 +98,8 @@ rule can fail their CI, so say so in the pull request. `tests/phpcs/Pass.php` mu
 
 ## Releasing
 
-Projects that require `dev-main` pick up changes as soon as they're merged; tag a release for projects on a version
-constraint.
+Merging a change to `TheFrostyCodingStandard/` or `composer.json` tags the next version, with a GitHub release
+(`.github/workflows/release.yml`): 1.1, 1.2 … 1.9, 1.10. Changes to only the docs, tests or CI don't make a version. For a
+new major version, push its tag (such as `2.0`) by hand, and change the branch alias in `composer.json`.
+
+Projects that require `dev-main` pick up changes as soon as they're merged. Projects on `^1.1` get the tagged versions.
