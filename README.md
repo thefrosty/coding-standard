@@ -49,6 +49,9 @@ The standard covers:
   `new`, so `(new Foo())->bar()` becomes `new Foo()->bar()` (PhpStorm's "Parentheses around the 'new' call can be
   omitted"). It only runs when the lowest PHP version your `testVersion` allows is 8.4 or later, since older PHP can't
   parse the short form; `phpcbf` fixes it
+- `TheFrostyCodingStandard.PHP.ReservedConstantName`, also this package's own: no class constant named `NAMESPACE`, which
+  PHP 8.6 [deprecates](https://www.php.net/manual/en/migration86.deprecated.php). Say what it's the namespace of, such
+  as `ROUTE_NAMESPACE` or `BLOCK_NAMESPACE`
 - PHPCompatibility
 - excludes `vendor/`, `node_modules/`, `bower-components/`, `wordpress/` and `.js`/`.css` files
 

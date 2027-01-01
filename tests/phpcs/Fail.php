@@ -41,4 +41,7 @@ class Fail
 
     // ClassStructure: constants belong above properties and methods.
     public const string GREETING = 'Hello';
+
+    // ReservedConstantName: PHP 8.6 deprecates class constants with this name.
+    public const string NAMESPACE = 'fixture/v1';
 }
