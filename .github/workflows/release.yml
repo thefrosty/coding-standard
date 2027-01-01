@@ -1,0 +1,56 @@
+name: Release
+
+# Tags each merge that changes what projects install, with a GitHub release: 1.1, 1.2 … 1.9, 1.10. Packagist picks up the
+# tag. Changes to only the docs, tests or CI don't make a version. For a new major version, push its tag (such as 2.0) by
+# hand: the next merge is 2.1.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'TheFrostyCodingStandard/**'
+      - 'composer.json'
+
+permissions:
+  contents: write
+
+# One at a time, so that two merges don't get the same version. When more wait, the newest one's version has them all.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  FIRST_VERSION: '1.1'
+
+jobs:
+  release:
+    name: Tag the next version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0 # With the tags.
+
+      - name: Find the next version
+        id: version
+        run: |
+          # A job that's run again keeps the version it made.
+          version=$(git tag --points-at HEAD | grep -E '^[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -z "$version" ]; then
+            last=$(git tag | grep -E '^[0-9]+\.[0-9]+(\.[0-9]+)?$' | sort -V | tail -n 1 || true)
+            if [ -z "$last" ]; then
+              version=$FIRST_VERSION
+            else
+              IFS=. read -r major minor _ <<< "$last"
+              version="$major.$((minor + 1))"
+            fi
+          fi
+          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Publish the tag and release
+        uses: thefrosty/wp-utilities-dev/actions/create-release@main
+        with:
+          version: ${{ steps.version.outputs.version }}
+          check-version: 'false' # There's no plugin header.
+          tag-prefix: none
+          share-text: ''
