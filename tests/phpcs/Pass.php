@@ -15,6 +15,8 @@ class Pass
 
     public const string GREETING = 'Hello, %s';
 
+    public const string ROUTE_NAMESPACE = 'fixture/v1';
+
     protected const string FALLBACK = 'World';
 
     private const string SEPARATOR = ' ';
@@ -41,6 +43,11 @@ class Pass
     public function greet(): string
     {
         return sprintf(self::GREETING, $this->name()) . $this->suffix;
+    }
+
+    public function namespace(): string
+    {
+        return self::ROUTE_NAMESPACE;
     }
 
     protected function name(): string
